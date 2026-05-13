@@ -2,6 +2,7 @@ import streamlit as st
 import pickle
 import re
 import nltk
+import os
 
 from nltk.corpus import stopwords
 from nltk.stem import WordNetLemmatizer
@@ -9,13 +10,22 @@ from nltk.stem import WordNetLemmatizer
 nltk.download('stopwords')
 nltk.download('wordnet')
 
-with open('../models/category_model.pkl', 'rb') as f:
+BASE_DIR = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
+
+model_path = os.path.join(BASE_DIR, "models", "category_model.pkl")
+
+priority_path = os.path.join(BASE_DIR, "models", "priority_model.pkl")
+
+vectorizer_path = os.path.join(BASE_DIR, "models", "vectorizer.pkl")
+
+
+with open(model_path, 'rb') as f:
     category_model = pickle.load(f)
 
-with open('../models/priority_model.pkl', 'rb') as f:
+with open(priority_path, 'rb') as f:
     priority_model = pickle.load(f)
 
-with open('../models/vectorizer.pkl', 'rb') as f:
+with open(vectorizer_path, 'rb') as f:
     vectorizer = pickle.load(f)
 
 stop_words = set(stopwords.words('english'))
